@@ -340,6 +340,10 @@ public static class UWJapaneseInterface
         { "Jump (second key)", "ジャンプ（予備キー）" },
         { "Sink while flying", "飛行中に下降" },
         { "Rise while flying", "飛行中に上昇" },
+        { "Sink while flying (classic)", "飛行中に下降（クラシック式）" },
+        { "Rise while flying (classic)", "飛行中に上昇（クラシック式）" },
+        { "Sink while flying (modern)", "飛行中に下降（現代式）" },
+        { "Rise while flying (modern)", "飛行中に上昇（現代式）" },
         { "Look down (classic)", "下を向く（原作式）" },
         { "Look straight (classic)", "正面を向く（原作式）" },
         { "Look up (classic)", "上を向く（原作式）" },
@@ -350,6 +354,18 @@ public static class UWJapaneseInterface
         { "Bags (modern)", "荷物（現代式）" },
         { "Look (modern)", "調べる（現代式）" },
         { "Runes and spells (modern)", "ルーンと呪文（現代式）" },
+        { "Use, talk, pick up (modern)", "使う・話す・拾う（現代式）" },
+        { "Draw or put away the weapon (modern)", "武器を構える・しまう（現代式）" },
+        { "Action bar slot 1 (modern)", "行動バー：枠1（現代式）" },
+        { "Action bar slot 2 (modern)", "行動バー：枠2（現代式）" },
+        { "Action bar slot 3 (modern)", "行動バー：枠3（現代式）" },
+        { "Action bar slot 4 (modern)", "行動バー：枠4（現代式）" },
+        { "Action bar slot 5 (modern)", "行動バー：枠5（現代式）" },
+        { "Action bar slot 6 (modern)", "行動バー：枠6（現代式）" },
+        { "Action bar slot 7 (modern)", "行動バー：枠7（現代式）" },
+        { "Action bar slot 8 (modern)", "行動バー：枠8（現代式）" },
+        { "Action bar slot 9 (modern)", "行動バー：枠9（現代式）" },
+        { "Action bar slot 10 (modern)", "行動バー：枠10（現代式）" },
         { "Switch control scheme (with Shift)", "操作方式の切替（Shift併用）" },
         { "Walk, drag, attack", "歩く・ドラッグ・攻撃" },
         { "Look and use", "調べる・使う" },
@@ -479,25 +495,46 @@ public static class UWJapaneseInterface
             return (prefix == conflictKeyPrefix ? "このキーは「" : "このボタンは「") +
                 Text(other) + "」にも割り当てられています。";
         }
-        const string aimedPrefix = "The crosshair aims: E, ";
+        // The use key is changeable (UWKeyBindings, ModernUse), so both sentences carry it
+        // beside the look key: "<use>, <look>" and "<use> and <look> ... (holding <use> ...".
+        const string aimedPrefix = "The crosshair aims: ";
         const string aimedSuffix = " and the left button act on what it is on.";
         if (original.StartsWith(aimedPrefix, StringComparison.Ordinal) &&
             original.EndsWith(aimedSuffix, StringComparison.Ordinal))
         {
-            string key = original.Substring(aimedPrefix.Length,
+            string keys = original.Substring(aimedPrefix.Length,
                 original.Length - aimedPrefix.Length - aimedSuffix.Length);
-            return "照準を合わせた対象には、Eキー、" + key + "キー、左ボタンで操作できます。";
+            int comma = keys.IndexOf(", ", StringComparison.Ordinal);
+            if (comma > 0)
+            {
+                return "照準を合わせた対象には、" + keys.Substring(0, comma) + "キー、" +
+                    keys.Substring(comma + 2) + "キー、左ボタンで操作できます。";
+            }
         }
-        const string freePrefix = "The windows take the clicks; E and ";
-        const string freeSuffix = " act on what is under the pointer, in the world as in the bags, the character panel and the action bar (holding E does nothing over a window).";
+        const string freePrefix = "The windows take the clicks; ";
+        const string freeMiddle = " act on what is under the pointer, in the world as in the bags, the character panel and the action bar (holding ";
+        const string freeSuffix = " does nothing over a window).";
+        int freeMiddleAt = original.IndexOf(freeMiddle, StringComparison.Ordinal);
         if (original.StartsWith(freePrefix, StringComparison.Ordinal) &&
-            original.EndsWith(freeSuffix, StringComparison.Ordinal))
+            original.EndsWith(freeSuffix, StringComparison.Ordinal) &&
+            freeMiddleAt > freePrefix.Length)
         {
-            string key = original.Substring(freePrefix.Length,
-                original.Length - freePrefix.Length - freeSuffix.Length);
-            return "画面内のクリックは各ウィンドウが受け取ります。Eキーと" + key +
-                "キーはポインターの下にある世界の物や荷物、装備画面、行動バーを操作します。ウィンドウ上でのE長押しは無効です。";
+            string keys = original.Substring(freePrefix.Length, freeMiddleAt - freePrefix.Length);
+            int andAt = keys.IndexOf(" and ", StringComparison.Ordinal);
+            if (andAt > 0)
+            {
+                string useKey = keys.Substring(0, andAt);
+                return "画面内のクリックは各ウィンドウが受け取ります。" + useKey + "キーと" + keys.Substring(andAt + 5) +
+                    "キーはポインターの下にある世界の物や荷物、装備画面、行動バーを操作します。ウィンドウ上での" +
+                    useKey + "長押しは無効です。";
+            }
         }
+        const string tapSuffix = " (tap)";
+        if (original.EndsWith(tapSuffix, StringComparison.Ordinal))
+            return original.Substring(0, original.Length - tapSuffix.Length) + "（短押し）";
+        const string holdSuffix = " (hold)";
+        if (original.EndsWith(holdSuffix, StringComparison.Ordinal))
+            return original.Substring(0, original.Length - holdSuffix.Length) + "（長押し）";
         const string campPrefix = "The bedroll and the boots beside the paperdoll's feet - or ";
         if (original.StartsWith(campPrefix, StringComparison.Ordinal) &&
             original.EndsWith(".", StringComparison.Ordinal))
