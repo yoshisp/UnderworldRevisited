@@ -659,12 +659,13 @@ public partial class UWSetupMenu : MonoBehaviour
 
         lfTop += 30f;
 
-        bool lbInvertMouseY = GUI.Toggle(new Rect(lfLeft, lfTop, lfInner, 26f),
-        UWUserSettings.InvertMouseY, "  Invert mouse Y (modern)", mOToggle);
+        // The mouse look reversed up and down, as the gamepad tab offers for the stick.
+        bool lbMouseInvert = UWJapaneseInterface.Toggle(new Rect(lfLeft, lfTop, lfInner, 26f),
+            UWUserSettings.MouseInvertY, "  Invert looking up and down (modern)", mOToggle);
 
-        if (lbInvertMouseY != UWUserSettings.InvertMouseY)
+        if (lbMouseInvert != UWUserSettings.MouseInvertY)
         {
-            UWUserSettings.InvertMouseY = lbInvertMouseY;
+            UWUserSettings.MouseInvertY = lbMouseInvert;
             UWUserSettings.Save();
         }
 

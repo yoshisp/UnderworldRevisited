@@ -139,8 +139,10 @@ public static class UWUserSettings
         /// direkt", so adjustable). The stick keeps its own rate.</summary>
         public float MouseLookSpeed = 0.5f;
 
-        /// <summary>Invert only the vertical mouse look in the modern control scheme.</summary>
-        public bool InvertMouseY;
+        /// <summary>The mouse look's up and down reversed in the modern scheme, as StickInvertY
+        /// for the stick (UWPlayerLook.fReadLookMouse; upstream pull request 3 by krispit-dev).</summary>
+        public bool MouseInvertY;
+
         /// <summary>The gamepad's button names, as UWGamepad.ButtonStyleEnum: 0 Xbox, 1 PlayStation,
         /// 2 Nintendo - chosen, never detected (per user, 2026-10-07: a PlayStation controller
         /// often reports as an Xbox one).</summary>
@@ -567,10 +569,10 @@ public static class UWUserSettings
         set { fGet().MouseLookSpeed = Mathf.Clamp(value, MinMouseLookSpeed, MaxMouseLookSpeed); }
     }
 
-    public static bool InvertMouseY
+    public static bool MouseInvertY
     {
-        get { return fGet().InvertMouseY; }
-        set { fGet().InvertMouseY = value; }
+        get { return fGet().MouseInvertY; }
+        set { fGet().MouseInvertY = value; }
     }
 
     public const float MinMouseLookSpeed = 0.05f;

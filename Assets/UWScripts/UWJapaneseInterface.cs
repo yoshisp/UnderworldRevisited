@@ -74,6 +74,7 @@ public static class UWJapaneseInterface
         { "Mouse look speed (modern)", "マウス視点速度（現代式）" },
         { "  Swap the sticks (left-handed)", "  左右スティックを交換（左利き用）" },
         { "  Invert looking up and down", "  視点の上下操作を反転" },
+        { "  Invert looking up and down (modern)", "  視点の上下操作を反転（現代式）" },
         { "  Button hints in the game (crosshair, action bar)", "  ゲーム内にボタン案内を表示" },
         { "Left stick deadzone", "左スティックの遊び" },
         { "Right stick deadzone", "右スティックの遊び" },
